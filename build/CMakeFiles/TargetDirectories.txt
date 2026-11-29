@@ -1,0 +1,3 @@
+/home/hudisson/Documentos/dev/cpp/TinyDB/build/CMakeFiles/tinydb.dir
+/home/hudisson/Documentos/dev/cpp/TinyDB/build/CMakeFiles/edit_cache.dir
+/home/hudisson/Documentos/dev/cpp/TinyDB/build/CMakeFiles/rebuild_cache.dir
