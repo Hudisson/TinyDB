@@ -172,6 +172,19 @@ depend:
 .PHONY : depend
 
 #=============================================================================
+# Target rules for targets named tinydb_lib
+
+# Build rule for target.
+tinydb_lib: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tinydb_lib
+.PHONY : tinydb_lib
+
+# fast build rule for target.
+tinydb_lib/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tinydb_lib.dir/build.make CMakeFiles/tinydb_lib.dir/build
+.PHONY : tinydb_lib/fast
+
+#=============================================================================
 # Target rules for targets named tinydb
 
 # Build rule for target.
@@ -273,6 +286,54 @@ src/main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/tinydb.dir/build.make CMakeFiles/tinydb.dir/src/main.cpp.s
 .PHONY : src/main.cpp.s
 
+src/storage/page.o: src/storage/page.cpp.o
+.PHONY : src/storage/page.o
+
+# target to build an object file
+src/storage/page.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tinydb_lib.dir/build.make CMakeFiles/tinydb_lib.dir/src/storage/page.cpp.o
+.PHONY : src/storage/page.cpp.o
+
+src/storage/page.i: src/storage/page.cpp.i
+.PHONY : src/storage/page.i
+
+# target to preprocess a source file
+src/storage/page.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tinydb_lib.dir/build.make CMakeFiles/tinydb_lib.dir/src/storage/page.cpp.i
+.PHONY : src/storage/page.cpp.i
+
+src/storage/page.s: src/storage/page.cpp.s
+.PHONY : src/storage/page.s
+
+# target to generate assembly for a file
+src/storage/page.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tinydb_lib.dir/build.make CMakeFiles/tinydb_lib.dir/src/storage/page.cpp.s
+.PHONY : src/storage/page.cpp.s
+
+src/version.o: src/version.cpp.o
+.PHONY : src/version.o
+
+# target to build an object file
+src/version.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tinydb_lib.dir/build.make CMakeFiles/tinydb_lib.dir/src/version.cpp.o
+.PHONY : src/version.cpp.o
+
+src/version.i: src/version.cpp.i
+.PHONY : src/version.i
+
+# target to preprocess a source file
+src/version.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tinydb_lib.dir/build.make CMakeFiles/tinydb_lib.dir/src/version.cpp.i
+.PHONY : src/version.cpp.i
+
+src/version.s: src/version.cpp.s
+.PHONY : src/version.s
+
+# target to generate assembly for a file
+src/version.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tinydb_lib.dir/build.make CMakeFiles/tinydb_lib.dir/src/version.cpp.s
+.PHONY : src/version.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -291,10 +352,17 @@ help:
 	@echo "... gtest"
 	@echo "... gtest_main"
 	@echo "... tinydb"
+	@echo "... tinydb_lib"
 	@echo "... tinydb_tests"
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"
+	@echo "... src/storage/page.o"
+	@echo "... src/storage/page.i"
+	@echo "... src/storage/page.s"
+	@echo "... src/version.o"
+	@echo "... src/version.i"
+	@echo "... src/version.s"
 .PHONY : help
 
 

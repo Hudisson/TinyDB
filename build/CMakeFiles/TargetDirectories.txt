@@ -1,3 +1,4 @@
+/home/hudisson/Documentos/dev/cpp/TinyDB/build/CMakeFiles/tinydb_lib.dir
 /home/hudisson/Documentos/dev/cpp/TinyDB/build/CMakeFiles/tinydb.dir
 /home/hudisson/Documentos/dev/cpp/TinyDB/build/CMakeFiles/test.dir
 /home/hudisson/Documentos/dev/cpp/TinyDB/build/CMakeFiles/edit_cache.dir

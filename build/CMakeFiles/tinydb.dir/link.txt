@@ -1,1 +1,1 @@
-/usr/bin/c++ CMakeFiles/tinydb.dir/src/main.cpp.o -o tinydb 
+/usr/bin/c++ CMakeFiles/tinydb.dir/src/main.cpp.o -o tinydb  libtinydb_lib.a 

@@ -92,6 +92,7 @@ tinydb_EXTERNAL_OBJECTS =
 
 tinydb: CMakeFiles/tinydb.dir/src/main.cpp.o
 tinydb: CMakeFiles/tinydb.dir/build.make
+tinydb: libtinydb_lib.a
 tinydb: CMakeFiles/tinydb.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/hudisson/Documentos/dev/cpp/TinyDB/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable tinydb"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/tinydb.dir/link.txt --verbose=$(VERBOSE)

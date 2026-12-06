@@ -63,6 +63,7 @@ CMAKE_BINARY_DIR = /home/hudisson/Documentos/dev/cpp/TinyDB/build
 # Directory level rules for the build root directory
 
 # The main recursive "all" target.
+all: CMakeFiles/tinydb_lib.dir/all
 all: CMakeFiles/tinydb.dir/all
 all: tests/all
 .PHONY : all
@@ -72,6 +73,7 @@ preinstall: tests/preinstall
 .PHONY : preinstall
 
 # The main recursive "clean" target.
+clean: CMakeFiles/tinydb_lib.dir/clean
 clean: CMakeFiles/tinydb.dir/clean
 clean: tests/clean
 .PHONY : clean
@@ -145,10 +147,36 @@ tests/clean: _deps/googletest-build/clean
 .PHONY : tests/clean
 
 #=============================================================================
+# Target rules for target CMakeFiles/tinydb_lib.dir
+
+# All Build rule for target.
+CMakeFiles/tinydb_lib.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tinydb_lib.dir/build.make CMakeFiles/tinydb_lib.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tinydb_lib.dir/build.make CMakeFiles/tinydb_lib.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/hudisson/Documentos/dev/cpp/TinyDB/build/CMakeFiles --progress-num=11,12,13 "Built target tinydb_lib"
+.PHONY : CMakeFiles/tinydb_lib.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/tinydb_lib.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/hudisson/Documentos/dev/cpp/TinyDB/build/CMakeFiles 3
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/tinydb_lib.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/hudisson/Documentos/dev/cpp/TinyDB/build/CMakeFiles 0
+.PHONY : CMakeFiles/tinydb_lib.dir/rule
+
+# Convenience name for target.
+tinydb_lib: CMakeFiles/tinydb_lib.dir/rule
+.PHONY : tinydb_lib
+
+# clean rule for target.
+CMakeFiles/tinydb_lib.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tinydb_lib.dir/build.make CMakeFiles/tinydb_lib.dir/clean
+.PHONY : CMakeFiles/tinydb_lib.dir/clean
+
+#=============================================================================
 # Target rules for target CMakeFiles/tinydb.dir
 
 # All Build rule for target.
-CMakeFiles/tinydb.dir/all:
+CMakeFiles/tinydb.dir/all: CMakeFiles/tinydb_lib.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/tinydb.dir/build.make CMakeFiles/tinydb.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/tinydb.dir/build.make CMakeFiles/tinydb.dir/build
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/hudisson/Documentos/dev/cpp/TinyDB/build/CMakeFiles --progress-num=9,10 "Built target tinydb"
@@ -156,7 +184,7 @@ CMakeFiles/tinydb.dir/all:
 
 # Build rule for subdir invocation for target.
 CMakeFiles/tinydb.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/hudisson/Documentos/dev/cpp/TinyDB/build/CMakeFiles 2
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/hudisson/Documentos/dev/cpp/TinyDB/build/CMakeFiles 5
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/tinydb.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/hudisson/Documentos/dev/cpp/TinyDB/build/CMakeFiles 0
 .PHONY : CMakeFiles/tinydb.dir/rule
@@ -174,16 +202,17 @@ CMakeFiles/tinydb.dir/clean:
 # Target rules for target tests/CMakeFiles/tinydb_tests.dir
 
 # All Build rule for target.
+tests/CMakeFiles/tinydb_tests.dir/all: CMakeFiles/tinydb_lib.dir/all
 tests/CMakeFiles/tinydb_tests.dir/all: _deps/googletest-build/googletest/CMakeFiles/gtest.dir/all
 tests/CMakeFiles/tinydb_tests.dir/all: _deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/all
 	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/tinydb_tests.dir/build.make tests/CMakeFiles/tinydb_tests.dir/depend
 	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/tinydb_tests.dir/build.make tests/CMakeFiles/tinydb_tests.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/hudisson/Documentos/dev/cpp/TinyDB/build/CMakeFiles --progress-num=11,12 "Built target tinydb_tests"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/hudisson/Documentos/dev/cpp/TinyDB/build/CMakeFiles --progress-num=14,15,16 "Built target tinydb_tests"
 .PHONY : tests/CMakeFiles/tinydb_tests.dir/all
 
 # Build rule for subdir invocation for target.
 tests/CMakeFiles/tinydb_tests.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/hudisson/Documentos/dev/cpp/TinyDB/build/CMakeFiles 6
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/hudisson/Documentos/dev/cpp/TinyDB/build/CMakeFiles 10
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tests/CMakeFiles/tinydb_tests.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/hudisson/Documentos/dev/cpp/TinyDB/build/CMakeFiles 0
 .PHONY : tests/CMakeFiles/tinydb_tests.dir/rule
