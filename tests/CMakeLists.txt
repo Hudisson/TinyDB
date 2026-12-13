@@ -17,6 +17,7 @@ add_executable(
     storage/disk_manager_test.cpp
     storage/lru_replacer_test.cpp
     storage/buffer_pool_manager_test.cpp
+    storage/slotted_page_test.cpp
 )
 
 

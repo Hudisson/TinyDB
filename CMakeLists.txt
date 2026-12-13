@@ -18,6 +18,7 @@ add_library(
     src/storage/disk_manager.cpp
     src/storage/lru_replacer.cpp
     src/storage/buffer_pool_manager.cpp
+    src/storage/slotted_page.cpp
 )
 
 
