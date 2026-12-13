@@ -20,6 +20,7 @@ add_executable(
     storage/slotted_page_test.cpp
     key_value_test.cpp
     storage/heap_file_test.cpp
+    database_test.cpp
 )
 
 

@@ -21,6 +21,7 @@ add_library(
     src/storage/slotted_page.cpp
     src/key_value.cpp
     src/storage/heap_file.cpp
+    src/database.cpp
 )
 
 
