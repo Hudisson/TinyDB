@@ -19,6 +19,7 @@ add_executable(
     storage/buffer_pool_manager_test.cpp
     storage/slotted_page_test.cpp
     key_value_test.cpp
+    storage/heap_file_test.cpp
 )
 
 

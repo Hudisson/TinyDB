@@ -20,6 +20,7 @@ add_library(
     src/storage/buffer_pool_manager.cpp
     src/storage/slotted_page.cpp
     src/key_value.cpp
+    src/storage/heap_file.cpp
 )
 
 
