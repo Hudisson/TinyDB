@@ -73,8 +73,14 @@ int main()
 
             std::string nome;
 
-            std::cout << "\nDigite seu nome " << "\n";
-            std::cin >> nome;
+            std::cout << "\nDigite seu nome: " << std::flush;
+            std::getline(std::cin, nome);
+            if (nome.empty())
+            {
+                throw std::runtime_error(
+                    "Nome nao pode ser vazio."
+                );
+            }
             const tinydb::KeyValue keyValue{
                 "nome",
                 nome
