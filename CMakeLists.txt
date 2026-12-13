@@ -15,6 +15,7 @@ add_library(
     tinydb_lib
     src/version.cpp
     src/storage/page.cpp
+    src/storage/disk_manager.cpp
 )
 
 

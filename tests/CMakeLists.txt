@@ -14,6 +14,7 @@ add_executable(
     tinydb_tests
     tinydb_test.cpp
     storage/page_test.cpp
+    storage/disk_manager_test.cpp
 )
 
 
