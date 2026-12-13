@@ -4,6 +4,8 @@
 #include <fstream>
 #include <limits>
 #include <stdexcept>
+#include <filesystem>
+#include <system_error>
 
 namespace tinydb::storage {
 
@@ -122,6 +124,46 @@ void DiskManager::readPage(
     }
 
     page = loadedPage;
+}
+
+// Número de páginas
+std::uint64_t DiskManager::numPages() const
+{
+    std::error_code error;
+
+    const auto fileSize =
+        std::filesystem::file_size(filePath_, error);
+
+    if (error)
+    {
+        throw std::runtime_error(
+            "Failed to determine database file size: " + filePath_
+        );
+    }
+
+    if (fileSize % Page::kPageSize != 0)
+    {
+        throw std::runtime_error(
+            "Database file size is not a multiple of the page size: "
+            + filePath_
+        );
+    }
+
+    return static_cast<std::uint64_t>(
+        fileSize / Page::kPageSize
+    );
+}
+
+// Alocação/criação de página no fim do arquivo
+std::uint64_t DiskManager::allocatePage()
+{
+    const auto pageId = numPages();
+
+    Page emptyPage;
+
+    writePage(pageId, emptyPage);
+
+    return pageId;
 }
 
 

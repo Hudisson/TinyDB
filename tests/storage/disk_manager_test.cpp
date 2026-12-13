@@ -121,4 +121,68 @@ TEST(DiskManagerTest, ThrowsWhenReadingPageBeyondEndOfFile)
     std::filesystem::remove(filePath);
 }
 
+TEST(DiskManagerTest, AllocatesSequentialPageIds)
+{
+    const auto filePath =
+        std::filesystem::temp_directory_path()
+        / "tinydb_allocate_page_test.db";
+
+    std::filesystem::remove(filePath);
+
+    {
+        DiskManager diskManager(filePath.string());
+
+        EXPECT_EQ(diskManager.numPages(), std::uint64_t{0});
+
+        EXPECT_EQ(diskManager.allocatePage(), std::uint64_t{0});
+        EXPECT_EQ(diskManager.allocatePage(), std::uint64_t{1});
+        EXPECT_EQ(diskManager.allocatePage(), std::uint64_t{2});
+
+        EXPECT_EQ(diskManager.numPages(), std::uint64_t{3});
+    }
+
+    EXPECT_EQ(
+        std::filesystem::file_size(filePath),
+        static_cast<std::uintmax_t>(3 * Page::kPageSize)
+    );
+
+    std::filesystem::remove(filePath);
+}
+
+TEST(DiskManagerTest, AllocationSurvivesReopeningFile)
+{
+    const auto filePath =
+        std::filesystem::temp_directory_path()
+        / "tinydb_allocate_reopen_test.db";
+
+    std::filesystem::remove(filePath);
+
+    {
+        DiskManager diskManager(filePath.string());
+
+        const auto pageId = diskManager.allocatePage();
+
+        Page page;
+        page.data()[0] = std::byte{0x42};
+
+        diskManager.writePage(pageId, page);
+    }
+
+    {
+        DiskManager diskManager(filePath.string());
+
+        EXPECT_EQ(diskManager.numPages(), std::uint64_t{1});
+
+        // A próxima alocação não pode reutilizar a página 0.
+        EXPECT_EQ(diskManager.allocatePage(), std::uint64_t{1});
+
+        Page loadedPage;
+        diskManager.readPage(0, loadedPage);
+
+        EXPECT_EQ(loadedPage.data()[0], std::byte{0x42});
+    }
+
+    std::filesystem::remove(filePath);
+}
+
 

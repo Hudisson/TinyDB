@@ -21,6 +21,10 @@ public:
 
     void readPage(std::uint64_t pageId, Page& page);
 
+    [[nodiscard]] std::uint64_t numPages() const; // número de páginas atual
+
+    [[nodiscard]] std::uint64_t allocatePage(); // acrescenta uma página em branco no fim e diz o número dela
+
 private:
     std::fstream file_;
     std::string filePath_;
