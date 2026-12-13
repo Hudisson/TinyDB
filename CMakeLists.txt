@@ -16,6 +16,7 @@ add_library(
     src/version.cpp
     src/storage/page.cpp
     src/storage/disk_manager.cpp
+    src/storage/lru_replacer.cpp
 )
 
 

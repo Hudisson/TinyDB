@@ -15,6 +15,7 @@ add_executable(
     tinydb_test.cpp
     storage/page_test.cpp
     storage/disk_manager_test.cpp
+    storage/lru_replacer_test.cpp
 )
 
 
