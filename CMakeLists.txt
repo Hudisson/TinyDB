@@ -19,6 +19,7 @@ add_library(
     src/storage/lru_replacer.cpp
     src/storage/buffer_pool_manager.cpp
     src/storage/slotted_page.cpp
+    src/key_value.cpp
 )
 
 
