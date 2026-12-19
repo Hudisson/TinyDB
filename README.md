@@ -64,7 +64,7 @@ Para rodar a demonstração:
 
 ## Próximos passos
 
-- [ ] Índice em memória (chave → RID), reconstruído ao abrir o banco
+- [x] Índice em memória (chave → RID), reconstruído ao abrir o banco
 - [x] Parser de comandos no terminal (estilo `PUT` / `GET` / `REMOVE`)
 - [ ] Compactação de páginas com registros removidos
 - [ ] Índice persistente em disco (árvore B+)
