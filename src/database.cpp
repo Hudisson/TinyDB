@@ -19,10 +19,7 @@ Database::Database(
 {
 }
 
-void Database::put(
-    const std::string& key,
-    const std::string& value
-)
+void Database::put( const std::string& key, const std::string& value)
 {
     const auto record = encodeKeyValue(KeyValue{key, value});
 
