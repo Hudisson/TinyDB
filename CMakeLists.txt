@@ -22,6 +22,7 @@ add_library(
     src/key_value.cpp
     src/storage/heap_file.cpp
     src/database.cpp
+    src/command_parser.cpp
 )
 
 

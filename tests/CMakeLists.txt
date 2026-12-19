@@ -21,6 +21,7 @@ add_executable(
     key_value_test.cpp
     storage/heap_file_test.cpp
     database_test.cpp
+    command_parser_test.cpp
 )
 
 
