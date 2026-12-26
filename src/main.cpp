@@ -88,15 +88,15 @@ int main(int argc, char* argv[])
                     const auto value =
                         database.get(command.key);
 
-                    if (value.has_value())
+                    // Documento começa com {: mostra como documento, sem aspas
+                    // ao redor. Texto comum continua entre aspas.
+                    if (!value->empty() && value->front() == '{')
                     {
-                        std::cout
-                            << "\"" << *value << "\""
-                            << std::endl;
+                        std::cout << *value << '\n';
                     }
                     else
                     {
-                        std::cout << "(nulo)" << std::endl;
+                        std::cout << '"' << *value << "\"\n";
                     }
                     break;
                 }
