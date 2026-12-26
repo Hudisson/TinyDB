@@ -23,6 +23,7 @@ add_library(
     src/storage/heap_file.cpp
     src/database.cpp
     src/command_parser.cpp
+    src/document.cpp
 )
 
 

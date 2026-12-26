@@ -22,6 +22,7 @@ add_executable(
     storage/heap_file_test.cpp
     database_test.cpp
     command_parser_test.cpp
+    document_test.cpp
 )
 
 
